@@ -1,7 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+struct Equipo {
+    int codigo;
+    char nombre[50];
+    char marca[50];
+    float precio;
+    char estado[20];
+};
 
 int main() {
+    struct Equipo miEquipo;
+    int existeEquipo = 0; 
     int opcion;
 
     do {
@@ -13,10 +24,29 @@ int main() {
         printf("\n5. Salir");
         printf("\nSeleccione una opcion: ");
         scanf("%d", &opcion);
+        fflush(stdin); 
 
         switch(opcion) {
             case 1:
-                printf("\n[Opcion en desarrollo: Registrar equipo]\n");
+                printf("\n--- Registrar Equipo ---\n");
+                printf("Codigo: ");
+                scanf("%d", &miEquipo.codigo);
+                fflush(stdin);
+                printf("Nombre: ");
+                fgets(miEquipo.nombre, 50, stdin);
+                miEquipo.nombre[strcspn(miEquipo.nombre, "\n")] = 0; 
+                printf("Marca: ");
+                fgets(miEquipo.marca, 50, stdin);
+                miEquipo.marca[strcspn(miEquipo.marca, "\n")] = 0;
+                printf("Precio: ");
+                scanf("%f", &miEquipo.precio);
+                fflush(stdin);
+                printf("Estado: ");
+                fgets(miEquipo.estado, 20, stdin);
+                miEquipo.estado[strcspn(miEquipo.estado, "\n")] = 0;
+                
+                existeEquipo = 1; 
+                printf("\n¡Equipo registrado con exito!\n");
                 break;
             case 2:
                 printf("\n[Opcion en desarrollo: Mostrar equipo]\n");
