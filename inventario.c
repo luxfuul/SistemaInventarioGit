@@ -10,6 +10,14 @@ struct Equipo {
     char estado[20];
 };
 
+struct Equipo {
+    int codigo;
+    char nombre[50];
+    char marca[50];
+    float precio;
+    char estado[20];
+};
+
 int main() {
     struct Equipo miEquipo;
     int existeEquipo = 0; 
@@ -49,7 +57,16 @@ int main() {
                 printf("\n¡Equipo registrado con exito!\n");
                 break;
             case 2:
-                printf("\n[Opcion en desarrollo: Mostrar equipo]\n");
+                printf("\n--- Mostrar Equipo ---");
+                if (existeEquipo == 1) {
+                    printf("\nCodigo: %d", miEquipo.codigo);
+                    printf("\nNombre: %s", miEquipo.nombre);
+                    printf("\nMarca: %s", miEquipo.marca);
+                    printf("\nPrecio: Q%.2f", miEquipo.precio);
+                    printf("\nEstado: %s\n", miEquipo.estado);
+                } else {
+                    printf("\nNo hay ningun equipo registrado aun.\n");
+                }
                 break;
             case 3:
                 printf("\n[Opcion en desarrollo: Modificar equipo]\n");
